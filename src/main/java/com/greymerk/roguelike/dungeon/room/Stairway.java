@@ -14,8 +14,7 @@ import com.greymerk.roguelike.editor.blocks.Candle;
 import com.greymerk.roguelike.editor.blocks.stair.IStair;
 import com.greymerk.roguelike.editor.boundingbox.BoundingBox;
 import com.greymerk.roguelike.editor.boundingbox.IBounded;
-import com.greymerk.roguelike.editor.shapes.RectSolid;
-import com.greymerk.roguelike.editor.shapes.Shape;
+
 import net.minecraft.util.RandomSource;
 
 public class Stairway extends AbstractRoom implements IRoom {
@@ -37,9 +36,9 @@ public class Stairway extends AbstractRoom implements IRoom {
 	private void fillWalls(IWorldEditor editor, RandomSource rand, Coord origin) {
 		for(Cardinal o : Cardinal.orthogonal(direction)) {
 			for(int i = 0; i < 10; ++i) {
-				BoundingBox bb = BoundingBox.of(origin);
-				bb.add(o, 2).add(direction, i - 1).add(Cardinal.DOWN, i + 1).grow(Cardinal.UP, 5);
-				RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall());
+				BoundingBox.of(origin).add(o, 2).add(direction, i - 1).add(Cardinal.DOWN, i + 1)
+				.grow(Cardinal.UP, 5)
+				.fill(editor, rand, theme.getPrimary().getWall());
 			}
 		}
 	}
@@ -58,38 +57,31 @@ public class Stairway extends AbstractRoom implements IRoom {
 	private void oneStep(IWorldEditor editor, RandomSource rand, Coord origin, int step) {
 		IStair stair = theme.getPrimary().getStair();
 		
-		BoundingBox bb = BoundingBox.of(origin.copy());
-		bb.add(direction, 2 + step).add(Cardinal.UP, 3 - step);
-		bb.grow(Cardinal.DOWN, 3).grow(Cardinal.orthogonal(direction));
-		RectSolid.fill(editor, rand, bb, Air.get());
+		BoundingBox.of(origin.copy()).add(direction, 2 + step).add(Cardinal.UP, 3 - step)
+		.grow(Cardinal.DOWN, 3).grow(Cardinal.orthogonal(direction))
+		.fill(editor, rand, Air.get());
 		
-		bb = BoundingBox.of(origin.copy());
-		bb.add(direction, 2 + step).add(Cardinal.UP, 3 - step);
-		bb.grow(Cardinal.orthogonal(direction));
-		RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall());
+		BoundingBox.of(origin.copy()).add(direction, 2 + step).add(Cardinal.UP, 3 - step)
+		.grow(Cardinal.orthogonal(direction))
+		.fill(editor, rand, theme.getPrimary().getWall());
 		
 		for(Cardinal o : Cardinal.orthogonal(direction)) {
-			Coord pos = origin.copy();
-			pos.add(direction, 2 + step);
-			pos.add(Cardinal.UP, 2 - step);
-			pos.add(o);
+			Coord pos = origin.copy().add(direction, 2 + step).add(Cardinal.UP, 2 - step).add(o);
 			stair.setOrientation(Cardinal.reverse(o), true);
 			stair.set(editor, rand, pos);
 		}
 		
-		bb = BoundingBox.of(origin.copy());
-		bb.add(Cardinal.DOWN, 1 + step).add(direction, step - 2);
-		bb.grow(direction, 4).grow(Cardinal.orthogonal(direction));
-		RectSolid.fill(editor, rand, bb, Air.get());
+		BoundingBox.of(origin.copy()).add(Cardinal.DOWN, 1 + step).add(direction, step - 2)
+		.grow(direction, 4).grow(Cardinal.orthogonal(direction))
+		.fill(editor, rand, Air.get());
 		
-		bb = BoundingBox.of(origin.copy());
-		bb.add(Cardinal.DOWN, 1 + step).add(direction, step - 2);
-		bb.grow(Cardinal.orthogonal(direction));
-		RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall());
-		bb.add(direction);
-		stair.setOrientation(direction, false);
-		bb.getShape(Shape.RECTSOLID).forEach(p -> {
-			stair.set(editor, rand, p);
+		BoundingBox.of(origin.copy()).add(Cardinal.DOWN, 1 + step).add(direction, step - 2)
+		.grow(Cardinal.orthogonal(direction)).fill(editor, rand, theme.getPrimary().getWall());
+		
+		
+		BoundingBox.of(origin.copy()).add(Cardinal.DOWN, 1 + step).add(direction, step - 1)
+		.grow(Cardinal.orthogonal(direction)).forEach(pos -> {
+			stair.setOrientation(direction, false).set(editor, rand, pos);	
 		});
 	}
 	
@@ -97,55 +89,47 @@ public class Stairway extends AbstractRoom implements IRoom {
 		IStair stair = theme.getPrimary().getStair();
 		CellSupport.generate(editor, rand, theme, origin.copy());
 		
-		BoundingBox bb = BoundingBox.of(origin);
-		bb.grow(Cardinal.directions, 2).grow(Cardinal.UP, 3);
-		RectSolid.fill(editor, rand, bb, Air.get());
+		BoundingBox.of(origin).grow(Cardinal.directions, 2).grow(Cardinal.UP, 3).fill(editor, rand, Air.get());
 		
-		bb = BoundingBox.of(origin);
-		bb.grow(Cardinal.directions).add(Cardinal.DOWN);
-		RectSolid.fill(editor, rand, bb, theme.getPrimary().getFloor());
+		BoundingBox.of(origin).grow(Cardinal.directions).add(Cardinal.DOWN).fill(editor, rand, theme.getPrimary().getFloor());
 		
-		bb = BoundingBox.of(origin);
-		bb.add(Cardinal.UP, 4).grow(Cardinal.directions);
-		RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall(), Fill.SOLID);
+		BoundingBox.of(origin).add(Cardinal.UP, 4).grow(Cardinal.directions).fill(editor, rand, theme.getPrimary().getWall(), Fill.SOLID);
 		
 		for(Cardinal dir : Cardinal.directions) {
-			bb = BoundingBox.of(origin);
-			bb.add(Cardinal.DOWN).add(dir, 2).grow(Cardinal.orthogonal(dir), 2);
-			RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall());
+			BoundingBox.of(origin).add(Cardinal.DOWN).add(dir, 2).grow(Cardinal.orthogonal(dir), 2)
+			.fill(editor, rand, theme.getPrimary().getWall());
 			
-			bb = BoundingBox.of(origin);
-			bb.add(dir, 3).grow(Cardinal.DOWN).grow(Cardinal.orthogonal(dir), 2).grow(Cardinal.UP, 3);
-			RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall(), Fill.SOLID);
+			BoundingBox.of(origin).add(dir, 3).grow(Cardinal.DOWN).grow(Cardinal.orthogonal(dir), 2).grow(Cardinal.UP, 3)
+			.fill(editor, rand, theme.getPrimary().getWall(), Fill.SOLID);
 		}
 		
-		bb = BoundingBox.of(origin);
-		bb.add(cellEntry, 3).add(Cardinal.DOWN).grow(Cardinal.orthogonal(cellEntry), 2);
-		RectSolid.fill(editor, rand, bb, theme.getPrimary().getFloor());
+		BoundingBox.of(origin).add(cellEntry, 3).add(Cardinal.DOWN).grow(Cardinal.orthogonal(cellEntry), 2)
+		.fill(editor, rand, theme.getPrimary().getFloor());
 		
 		for(Cardinal dir : Cardinal.directions) {
-			bb = BoundingBox.of(origin);
-			bb.add(dir, 2).add(Cardinal.left(dir), 2).grow(Cardinal.UP);
-			RectSolid.fill(editor, rand, bb, theme.getPrimary().getPillar());
+			BoundingBox.of(origin).add(dir, 2).add(Cardinal.left(dir), 2).grow(Cardinal.UP)
+			.fill(editor, rand, theme.getPrimary().getPillar());
 			
 			theme.getPrimary().getWall().set(editor, rand, origin.copy().add(dir, 2).add(Cardinal.left(dir), 2).add(Cardinal.UP, 2));
 			
-			bb = BoundingBox.of(origin);
-			bb.add(dir, 2).add(Cardinal.left(dir), 2).add(Cardinal.UP, 3).grow(Cardinal.right(dir), 3);
-			RectSolid.fill(editor, rand, bb, theme.getPrimary().getWall());
+			BoundingBox.of(origin).add(dir, 2).add(Cardinal.left(dir), 2).add(Cardinal.UP, 3).grow(Cardinal.right(dir), 3)
+			.fill(editor, rand, theme.getPrimary().getWall());
 			
-			for(Cardinal o : Cardinal.orthogonal(dir)) {
-				Coord p = origin.copy();
-				p.add(dir, 2).add(Cardinal.UP, 2).add(o);
-				stair.setOrientation(Cardinal.reverse(o), true).set(editor, rand, p);
-			}
+			Cardinal.orthogonal(dir).forEach(o -> {
+				stair.setOrientation(Cardinal.reverse(o), true)
+				.set(editor, rand, origin.copy().add(dir, 2).add(Cardinal.UP, 2).add(o));
+			});
 		}
 		
 		if(candles) {
-			for(Cardinal o : Cardinal.orthogonal(cellEntry)) {
-				bb = BoundingBox.of(origin);
-				bb.add(o, 2).grow(Cardinal.orthogonal(o));
-				bb.getShape(Shape.RECTSOLID).forEach(pos -> {
+			Cardinal.orthogonal(cellEntry).forEach(o -> {
+				BoundingBox.of(origin).add(o, 2).grow(Cardinal.orthogonal(o))
+				.forEach(pos -> {
+					if(rand.nextBoolean()) Candle.generate(editor, rand, pos);
+				});
+			});
+			for(Cardinal o : Cardinal.orthogonal(cellEntry)) {				
+				BoundingBox.of(origin).add(o, 2).grow(Cardinal.orthogonal(o)).forEach(pos -> {
 					if(rand.nextBoolean()) Candle.generate(editor, rand, pos);
 				});
 			}
