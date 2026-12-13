@@ -1,7 +1,6 @@
 package com.greymerk.roguelike.events;
 import java.util.List;
 
-import com.greymerk.roguelike.debug.Debug;
 import com.greymerk.roguelike.dungeon.Dungeon;
 import com.greymerk.roguelike.dungeon.room.IRoom;
 import com.greymerk.roguelike.editor.Coord;
