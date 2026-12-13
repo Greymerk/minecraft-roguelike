@@ -11,7 +11,7 @@ public enum Stair{
 	OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARKOAK, PURPUR,
 	COBBLED_DEEPSLATE, TILED_DEEPSLATE, POLISHED_DEEPSLATE, DEEPSLATE_BRICK, 
 	BLACKSTONE, BLACKSTONE_BRICK, POLISHED_BLACKSTONE,
-	CRIMSON, WARPED;
+	CRIMSON, WARPED, PACKED_ICE;
 	
 	public static MetaStair of(Stair type){
 		return get(type, Cardinal.EAST, false);
@@ -51,6 +51,7 @@ public enum Stair{
 		case POLISHED_BLACKSTONE: return Blocks.POLISHED_BLACKSTONE_STAIRS;
 		case CRIMSON: return Blocks.CRIMSON_STAIRS;
 		case WARPED: return Blocks.WARPED_STAIRS;
+		case PACKED_ICE: return Blocks.PACKED_ICE_BRICK_STAIRS;
 		default: return Blocks.STONE_STAIRS;
 		}
 	}

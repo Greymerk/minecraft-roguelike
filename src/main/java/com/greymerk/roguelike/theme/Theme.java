@@ -6,6 +6,7 @@ import com.greymerk.roguelike.theme.themes.ThemeCrumbledMossy;
 import com.greymerk.roguelike.theme.themes.ThemeCrumbledStone;
 import com.greymerk.roguelike.theme.themes.ThemeDarkOak;
 import com.greymerk.roguelike.theme.themes.ThemeDefault;
+import com.greymerk.roguelike.theme.themes.ThemeIce;
 import com.greymerk.roguelike.theme.themes.ThemeMossy;
 import com.greymerk.roguelike.theme.themes.ThemeNether;
 import com.greymerk.roguelike.theme.themes.ThemeOak;
@@ -16,13 +17,15 @@ import com.greymerk.roguelike.theme.themes.ThemeStone;
 import com.greymerk.roguelike.theme.themes.ThemeTiledSlate;
 import com.greymerk.roguelike.theme.themes.ThemeTower;
 import com.greymerk.roguelike.theme.themes.ThemeWarped;
+
 import net.minecraft.util.RandomSource;
 
 public enum Theme {
 
 	DEFAULT, TOWER, OAK, SPRUCE, DARKOAK, COPPER,
 	STONE, CRUMBLEDSTONE, MOSSY, CRUMBLEDMOSSY,
-	SLATE, TILEDSLATE, NETHER, REDNETHER, WARPED, BLACK;
+	SLATE, TILEDSLATE, NETHER, REDNETHER, WARPED, BLACK,
+	ICE;
 	
 	public static ITheme getTheme(Theme type){
 		
@@ -43,6 +46,7 @@ public enum Theme {
 		case REDNETHER: return new ThemeRedNether();
 		case WARPED: return new ThemeWarped();
 		case BLACK: return new ThemeBlack();
+		case ICE: return new ThemeIce();
 		default: return new ThemeDefault();
 		}
 	}

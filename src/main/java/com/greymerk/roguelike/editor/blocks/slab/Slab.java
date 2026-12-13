@@ -13,7 +13,8 @@ public enum Slab {
 	NETHER_BRICK, RED_NETHER_BRICK,
 	WARPED, CRIMSON,
 	BLACK_STONE, BLACKSTONE_BRICK,
-	COBBLED_SLATE, TILED_SLATE, POLISHED_SLATE, SLATE_BRICK;
+	COBBLED_SLATE, TILED_SLATE, POLISHED_SLATE, SLATE_BRICK,
+	PACKED_ICE;
 	
 	public static Block fromType(Slab type) {
 		switch(type) {
@@ -42,6 +43,7 @@ public enum Slab {
 		case TILED_SLATE: return Blocks.DEEPSLATE_TILE_SLAB;
 		case POLISHED_SLATE: return Blocks.POLISHED_DEEPSLATE_SLAB;
 		case SLATE_BRICK: return Blocks.DEEPSLATE_BRICK_SLAB;
+		case PACKED_ICE: return Blocks.PACKED_ICE_BRICK_SLAB;
 		default: return Blocks.STONE_SLAB;
 		}
 	}
