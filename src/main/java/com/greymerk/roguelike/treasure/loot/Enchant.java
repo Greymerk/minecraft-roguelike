@@ -36,7 +36,7 @@ public enum Enchant {
 	LURE, LUCKOFTHESEA,
 	CHANNELING, IMPALING, RIPTIDE, LOYALTY,
 	MULTISHOT, PIERCING, QUICK_CHARGE,
-	SOUL_SPEED, SWIFT_SNEAK;
+	SOUL_SPEED, SWIFT_SNEAK, BOGUS;
 	
 	public static final List<Enchant> common = List.of(
 			UNBREAKING, EFFICIENCY, SILKTOUCH, FORTUNE,
@@ -50,12 +50,13 @@ public enum Enchant {
 	
 	public static final List<Enchant> cursed = List.of(CURSE_OF_VANISHING, CURSE_OF_BINDING);
 	
-	public static Holder<Enchantment> getEnchant(RegistryAccess reg, Enchant type){
+	public static Optional<Holder<Enchantment>> getEnchant(RegistryAccess reg, Enchant type){
 		Registry<Enchantment> enchantments = reg.lookupOrThrow(Registries.ENCHANTMENT);
 		String ns = "minecraft";
 		String path = getName(type);
 		Identifier id = Identifier.fromNamespaceAndPath(ns, path);
-		return enchantments.get(id).get();
+		if(!enchantments.containsKey(id)) return Optional.empty();
+		return Optional.of(enchantments.get(id).get());
 	}
 	
 	public static String getName(Enchant type){
@@ -98,8 +99,8 @@ public enum Enchant {
 			case RIPTIDE: return "riptide";
 			case SOUL_SPEED: return "soul_speed";
 			case SWIFT_SNEAK: return "swift_sneak";
+			default: return "efficiency";
 		}
-		return "efficiency";
 	}
 	
 	public static int getMaxRank(Enchant type) {
@@ -142,9 +143,8 @@ public enum Enchant {
 		case RIPTIDE: return 3;
 		case SOUL_SPEED: return 3;
 		case SWIFT_SNEAK: return 3;
+		default: return 1;
 		}
-		
-		return 1;
 	}
 	
 	public static int getRandomRank(RandomSource rand, Enchant type, Difficulty diff) {
@@ -166,6 +166,24 @@ public enum Enchant {
 		}
 	}
 
+	public static boolean has(RegistryAccess reg, Enchant ench) {
+		return Enchant.getEnchant(reg, ench).isPresent();
+	}
+	
+	public static void apply(RegistryAccess reg, ItemStack item, List<EnchantLevel> enchants) {
+		enchants.forEach(enchlvl -> {
+			apply(reg, item, enchlvl);
+		});
+	}
+	
+	public static void apply(RegistryAccess reg, ItemStack item, EnchantLevel enchlvl) {
+		if(enchlvl.ench() == Enchant.MENDING && !Config.ofBoolean(Config.MENDING_LOOT)) return;
+		Optional<Holder<Enchantment>> optEnch = getEnchant(reg, enchlvl.ench());
+		if(optEnch.isPresent()) {
+			item.enchant(optEnch.get(), enchlvl.level());
+		}
+	}
+	
 	public static ItemStack enchantItem(RegistryAccess reg, RandomSource rand, ItemStack item, Difficulty diff) {
 		return enchantItem(reg, rand, item, getLevel(rand, diff));
 	}
@@ -197,7 +215,7 @@ public enum Enchant {
 			return Enchant.getBook(reg, rand, type, diff);	
 		}
 
-		if(rand.nextInt(6) == 0 && Config.ofBoolean(Config.MENDING_LOOT)) return Enchant.getBook(reg, Enchant.MENDING);
+		if(rand.nextInt(6) == 0 && Config.ofBoolean(Config.MENDING_LOOT)) return Enchant.getBook(reg, rand, Enchant.MENDING, diff);
 		
 		Optional<HolderSet.Named<Enchantment>> optional = reg.lookupOrThrow(Registries.ENCHANTMENT)
 				.get(EnchantmentTags.IN_ENCHANTING_TABLE);
@@ -210,11 +228,10 @@ public enum Enchant {
 	}
 	
 	public static ItemStack getBook(RegistryAccess reg, RandomSource rand, Enchant type, Difficulty diff) {
-		return getBook(new EnchantmentInstance(Enchant.getEnchant(reg, type), Enchant.getRandomRank(rand, type, diff)));
-	}
-
-	public static ItemStack getBook(RegistryAccess reg, Enchant type) {
-		return getBook(new EnchantmentInstance(getEnchant(reg, type), getMaxRank(type)));
+		Optional<Holder<Enchantment>> opt = Enchant.getEnchant(reg, type);
+		if(opt.isEmpty()) return getBook(reg, rand, diff);
+		
+		return getBook(new EnchantmentInstance(opt.get(), Enchant.getRandomRank(rand, type, diff)));
 	}
 	
 	public static ItemStack getBook(EnchantmentInstance ench) {

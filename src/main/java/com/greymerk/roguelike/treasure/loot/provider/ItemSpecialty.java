@@ -1,8 +1,11 @@
 package com.greymerk.roguelike.treasure.loot.provider;
 
+import java.util.List;
+
 import com.greymerk.roguelike.config.Config;
 import com.greymerk.roguelike.dungeon.Difficulty;
 import com.greymerk.roguelike.treasure.loot.Enchant;
+import com.greymerk.roguelike.treasure.loot.EnchantLevel;
 import com.greymerk.roguelike.treasure.loot.Equipment;
 import com.greymerk.roguelike.treasure.loot.Loot;
 import com.greymerk.roguelike.treasure.loot.Quality;
@@ -98,14 +101,23 @@ public class ItemSpecialty extends ItemBase {
 		ItemStack item;
 		if(quality == Quality.DIAMOND){
 			item = new ItemStack(Items.DIAMOND_SHOVEL);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 3 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 3 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
+
 			Loot.setItemName(item, "Soul Spade");
 			return item;
 		} else {
 			item = new ItemStack(Items.IRON_SHOVEL);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 1 + rand.nextInt(2));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 1 + rand.nextInt(2)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
+			
 			Loot.setItemName(item, "Grave Spade");
 			return item;
 		}
@@ -116,14 +128,21 @@ public class ItemSpecialty extends ItemBase {
 		ItemStack item;
 		if(quality == Quality.DIAMOND){
 			item = new ItemStack(Items.DIAMOND_AXE);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 3 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 3 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
+
 			Loot.setItemName(item, "Crystal Head Axe");
 			return item;
 		} else {
 			item = new ItemStack(Items.IRON_AXE);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 1 + rand.nextInt(2));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 1 + rand.nextInt(2)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
 			Loot.setItemName(item, "Woodland Hatchet");
 			return item;
 		}
@@ -135,42 +154,50 @@ public class ItemSpecialty extends ItemBase {
 		
 		if(quality == Quality.DIAMOND){
 			item = new ItemStack(Items.DIAMOND_PICKAXE);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 3 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.SILKTOUCH), 1);
+
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 3 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
+
+			if(rand.nextInt(10) == 0 && Enchant.has(reg, Enchant.SILKTOUCH)){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.SILKTOUCH));
 				Loot.setItemName(item, "Crystal Pick of Precision");
 				return item;
 			}
-			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.FORTUNE), 2 + rand.nextInt(2));
+			if(rand.nextInt(10) == 0 && Enchant.has(reg, Enchant.FORTUNE)){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.FORTUNE, 2 + rand.nextInt(2)));
 				Loot.setItemName(item, "Crystal Pick of Prospecting");
 				return item;
 			}
 			
-			if(Config.ofBoolean(Config.MENDING_LOOT) && rand.nextInt(5) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			if(Config.ofBoolean(Config.MENDING_LOOT) && rand.nextInt(5) == 0 && Enchant.has(reg, Enchant.MENDING)){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 			}
 			
 			Loot.setItemName(item, "Crystal Pick");
 			return item;
 		} else {
 			item = new ItemStack(Items.IRON_PICKAXE);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 1 + rand.nextInt(2));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.SILKTOUCH), 1);
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 1 + rand.nextInt(2)),
+					EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+			));
+			if(rand.nextInt(10) == 0 && Enchant.has(reg, Enchant.SILKTOUCH)){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.SILKTOUCH));
 				Loot.setItemName(item, "Case Hardened Pick of Precision");
 				return item;
 			}
-			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.FORTUNE), 1 + rand.nextInt(3));
+			if(rand.nextInt(10) == 0 && Enchant.has(reg, Enchant.FORTUNE)){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.FORTUNE, 1 + rand.nextInt(3)));
 				Loot.setItemName(item, "Case Hardened Pick of Prospecting");
 				return item;
 			}
 			
-			if(Config.ofBoolean(Config.MENDING_LOOT) && rand.nextInt(5) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			if(Config.ofBoolean(Config.MENDING_LOOT) && Enchant.has(reg, Enchant.MENDING) && rand.nextInt(5) == 0){
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 			}
 			
 			Loot.setItemName(item, "Case Hardened Pick");
@@ -185,33 +212,41 @@ public class ItemSpecialty extends ItemBase {
 		ItemStack item;
 		if (quality == Quality.DIAMOND){
 			item = new ItemStack(Items.DIAMOND_SWORD);
-			item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 3 + rand.nextInt(3));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.SHARPNESS, 3 + rand.nextInt(3)));
 			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.LOOTING), 2 + rand.nextInt(2));
-				item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+				Enchant.apply(reg, item, List.of(
+						EnchantLevel.of(Enchant.LOOTING, 2 + rand.nextInt(2)),
+						EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+						));
 				Loot.setItemName(item, "Eldritch Blade of Plundering");
 				Loot.setItemLore(item, "The loot taker", TextFormat.DARKGREEN);
 				return item;
 			}
 			if(rand.nextInt(10) == 0){
-				item.enchant(Enchant.getEnchant(reg, Enchant.FIREASPECT), 2 + rand.nextInt(2));
-				item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
+				Enchant.apply(reg, item, List.of(
+						EnchantLevel.of(Enchant.FIREASPECT, 2 + rand.nextInt(2)),
+						EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand))
+						));
 				Loot.setItemName(item, "Eldritch Blade of the Inferno");
 				Loot.setItemLore(item, "From the fiery depths", TextFormat.DARKGREEN);
 				return item;
 			}
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), quality == Quality.DIAMOND ? 3 : 1 + rand.nextInt(2));
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.UNBREAKING, quality == Quality.DIAMOND ? 3 : 1 + rand.nextInt(2)),
+					EnchantLevel.of(Enchant.MENDING)
+					));
 			Loot.setItemName(item, "Eldritch Blade");
 			Loot.setItemLore(item, "Rune Etched", TextFormat.DARKGREEN);
 			return item;
 		} else {
 			item = new ItemStack(Items.IRON_SWORD);
 			if(rand.nextBoolean()){
-				item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 1);
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.SHARPNESS, 1));
 			}
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 3);
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.UNBREAKING, 3),
+					EnchantLevel.of(Enchant.MENDING)
+					));
 			Loot.setItemName(item, "Tempered Blade");
 			Loot.setItemLore(item, "Highly Durable", TextFormat.DARKGREEN);
 			return item;
@@ -226,42 +261,52 @@ public class ItemSpecialty extends ItemBase {
 		switch(quality){
 		case WOOD:
 		case STONE:
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 1 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.POWER, 1 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, 1)
+					));
 			Loot.setItemName(item, "Yew Longbow");
 			Loot.setItemLore(item, "Superior craftsmanship", TextFormat.DARKGREEN);
 			return item;
 		case COPPER:
 		case IRON:
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 1 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 1 + rand.nextInt(3));
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.POWER, 1 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, 1 + rand.nextInt(3))
+					));
 			Loot.setItemName(item, "Laminated Bow");
 			Loot.setItemLore(item, "Highly polished", TextFormat.DARKGREEN);
 			return item;
 		case GOLD:
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 3 + rand.nextInt(3));
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.POWER, 2 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.UNBREAKING, 1 + rand.nextInt(3))
+					));
 			if(rand.nextBoolean()){
-				item.enchant(Enchant.getEnchant(reg, Enchant.INFINITY), 1);
+				Enchant.apply(reg, item, EnchantLevel.of(Enchant.INFINITY));
 			}
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 1 + rand.nextInt(3));
 			Loot.setItemName(item, "Recurve Bow");
 			Loot.setItemLore(item, "Beautifully crafted", TextFormat.DARKGREEN);
 			return item;
 		case DIAMOND:
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 3 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.FLAME), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.INFINITY), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.POWER, 3 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.FLAME),
+					EnchantLevel.of(Enchant.UNBREAKING, 3),
+					EnchantLevel.of(Enchant.INFINITY),
+					EnchantLevel.of(Enchant.MENDING)
+					));
 			Loot.setItemName(item, "Eldritch Bow");
 			Loot.setItemLore(item, "Warm to the touch", TextFormat.DARKGREEN);
 			return item;
 		case NETHERITE:
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 3 + rand.nextInt(3));
-			item.enchant(Enchant.getEnchant(reg, Enchant.FLAME), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.INFINITY), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.POWER, 5),
+					EnchantLevel.of(Enchant.FLAME),
+					EnchantLevel.of(Enchant.UNBREAKING, 3),
+					EnchantLevel.of(Enchant.INFINITY),
+					EnchantLevel.of(Enchant.MENDING)
+					));
 			Loot.setItemName(item, "Eldritch Bow");
 			Loot.setItemLore(item, "Warm to the touch", TextFormat.DARKGREEN);
 			return item;
@@ -307,23 +352,28 @@ public class ItemSpecialty extends ItemBase {
 		String suffix = "";
 
 		if(rand.nextInt(20) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
-			item.enchant(Enchant.getEnchant(reg, Enchant.RESPIRATION), 3);
-			item.enchant(Enchant.getEnchant(reg, Enchant.AQUAAFFINITY), 1);
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)),
+					EnchantLevel.of(Enchant.RESPIRATION, 1 + rand.nextInt(3)),
+					EnchantLevel.of(Enchant.AQUAAFFINITY)
+					));
 			suffix = "of Diving";
+		} else if(rand.nextInt(5) == 0) {
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREPROTECTION, getProtectionLevel(quality, rand)));
+			suffix = "of Warding";
+		} else if(rand.nextInt(5) == 0) {
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.BLASTPROTECTION, getProtectionLevel(quality, rand)));
+			suffix = "of Integrity";
 		} else if(rand.nextInt(3) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROJECTILEPROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROJECTILEPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Deflection";
 		} else {		
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Defense";
 		}
 		
-		item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-
-		if(rand.nextInt(10) == 0 && Config.ofBoolean(Config.MENDING_LOOT)){
-			item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
-		}		
+		if(rand.nextInt(5) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand)));
+		if(rand.nextInt(20) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 		
 		String name = getArmourPrefix(quality) + " " + canonical + " " + suffix;
 		Loot.setItemName(item, name);
@@ -367,26 +417,28 @@ public class ItemSpecialty extends ItemBase {
 
 		String suffix = "";
 		
-		if(rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.BLASTPROTECTION), getProtectionLevel(quality, rand));
+		if(rand.nextInt(5) == 0){
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.BLASTPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Warding";
+		} else if(rand.nextInt(5) == 0) {
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREPROTECTION, getProtectionLevel(quality, rand)));
+			suffix = "of Flamewarding";
 		} else if(rand.nextInt(5) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
-			item.enchant(Enchant.getEnchant(reg, Enchant.FEATHERFALLING), quality == Quality.DIAMOND ? 4 : 1 + rand.nextInt(3));
+			Enchant.apply(reg, item, List.of(
+					EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)),
+					EnchantLevel.of(Enchant.FEATHERFALLING, quality == Quality.DIAMOND ? 4 : 1 + rand.nextInt(3))
+					));
 			suffix = "of Lightness";
 		} else if(rand.nextInt(3) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROJECTILEPROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROJECTILEPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Deflection";
 		} else {
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Defense";
 		}
 		
-		item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-		
-		if(rand.nextInt(10) == 0 && Config.ofBoolean(Config.MENDING_LOOT)){
-			item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
-		}
+		if(rand.nextInt(5) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand)));
+		if(rand.nextInt(20) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 		
 		String name = getArmourPrefix(quality) + " " + canonical + " " + suffix;
 		Loot.setItemName(item, name);
@@ -429,25 +481,22 @@ public class ItemSpecialty extends ItemBase {
 
 		String suffix = "";
 		
-		if(rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.FIREPROTECTION), getProtectionLevel(quality, rand));
-			suffix = "of Warding";
-		} else if(rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.BLASTPROTECTION), getProtectionLevel(quality, rand));
+		if(rand.nextInt(5) == 0){
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.BLASTPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Integrity";
+		} else if(rand.nextInt(3) == 0) {
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREPROTECTION, getProtectionLevel(quality, rand)));
+			suffix = "of Warding";
 		} else if(rand.nextInt(3) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROJECTILEPROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROJECTILEPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Deflection";
 		} else {
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Defense";
 		}
 		
-		item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-		
-		if(rand.nextInt(10) == 0 && Config.ofBoolean(Config.MENDING_LOOT)){
-			item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
-		}
+		if(rand.nextInt(5) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand)));
+		if(rand.nextInt(20) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 		
 		String name = getArmourPrefix(quality) + " " + canonical + " " + suffix;
 		Loot.setItemName(item, name);
@@ -490,25 +539,22 @@ public class ItemSpecialty extends ItemBase {
 
 		String suffix = "";
 		
-		if(rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.FIREPROTECTION), getProtectionLevel(quality, rand));
-			suffix = "of Flamewarding";
-		} else if(rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.BLASTPROTECTION), getProtectionLevel(quality, rand));
+		if(rand.nextInt(5) == 0){
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.BLASTPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Integrity";
+		} else if(rand.nextInt(3) == 0) {
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREPROTECTION, getProtectionLevel(quality, rand)));
+			suffix = "of Warding";
 		} else if(rand.nextInt(3) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROJECTILEPROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROJECTILEPROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Deflection";
 		} else {
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), getProtectionLevel(quality, rand));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.PROTECTION, getProtectionLevel(quality, rand)));
 			suffix = "of Defense";
 		}
 		
-		item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), getUnbreakingLevel(quality, rand));
-		
-		if(Config.ofBoolean(Config.MENDING_LOOT) && rand.nextInt(10) == 0){
-			item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
-		}
+		if(rand.nextInt(5) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.UNBREAKING, getUnbreakingLevel(quality, rand)));
+		if(rand.nextInt(20) == 0) Enchant.apply(reg, item, EnchantLevel.of(Enchant.MENDING));
 		
 		String name = getArmourPrefix(quality) + " " + canonical + " " + suffix;
 		Loot.setItemName(item, name);

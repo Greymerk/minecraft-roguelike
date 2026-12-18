@@ -1,11 +1,14 @@
 package com.greymerk.roguelike.treasure.loot.provider;
 
-import com.greymerk.roguelike.config.Config;
+import java.util.List;
+
 import com.greymerk.roguelike.treasure.loot.Enchant;
+import com.greymerk.roguelike.treasure.loot.EnchantLevel;
 import com.greymerk.roguelike.treasure.loot.Loot;
 import com.greymerk.roguelike.util.IWeighted;
 import com.greymerk.roguelike.util.TextFormat;
 import com.greymerk.roguelike.util.WeightedChoice;
+
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -32,28 +35,43 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Greymerk's Hatchet");
 			Loot.setItemLore(item, "Pointlessly sharp", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 3);
-			item.enchant(Enchant.getEnchant(reg, Enchant.KNOCKBACK), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 2);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.SHARPNESS, 3),
+					EnchantLevel.of(Enchant.KNOCKBACK, 1),
+					EnchantLevel.of(Enchant.UNBREAKING, 2)
+					));
+
 			return item;
 		case NULL:
 			item = new ItemStack(Items.NETHERITE_SWORD);
 			Loot.setItemName(item, "Null Pointer");
 			Loot.setItemLore(item, "Exceptional", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 5);
-			item.enchant(Enchant.getEnchant(reg, Enchant.KNOCKBACK), 2);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 3);
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.SHARPNESS, 5),
+					EnchantLevel.of(Enchant.KNOCKBACK, 2),
+					EnchantLevel.of(Enchant.UNBREAKING, 3),
+					EnchantLevel.of(Enchant.MENDING)
+					));
+
 			return item;
 		case ZISTEAU:
 			item = new ItemStack(Items.OAK_SIGN);
 			Loot.setItemName(item, "Battle Sign");
 			Loot.setItemLore(item, "\"That's what you get!\"", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 5);
-			item.enchant(Enchant.getEnchant(reg, Enchant.KNOCKBACK), 3);
-			item.enchant(Enchant.getEnchant(reg, Enchant.FIREASPECT), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.SHARPNESS, 5),
+					EnchantLevel.of(Enchant.KNOCKBACK, 3),
+					EnchantLevel.of(Enchant.FIREASPECT, 1)
+					));
+			
 			return item;
 		case AVIDYA:
 			item = new ItemStack(Items.MILK_BUCKET);
@@ -72,9 +90,14 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Farland Travellers");
 			Loot.setItemLore(item, "Indeed!", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.PROTECTION), 3);
-			item.enchant(Enchant.getEnchant(reg, Enchant.FEATHERFALLING), 2);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 3);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.PROTECTION, 3),
+					EnchantLevel.of(Enchant.FEATHERFALLING, 2),
+					EnchantLevel.of(Enchant.UNBREAKING, 3)
+					));
+
 			ItemArmour.dyeArmor(item, 165, 42, 42);
 			return item;
 		case CLEO:
@@ -82,53 +105,89 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Digging Feesh");
 			Loot.setItemLore(item, "Feesh are not efeeshent for digging", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.EFFICIENCY), 10);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.EFFICIENCY, 10)
+					));
+
 			return item;
+			
 		case RLEAHY:
 			item = new ItemStack(Items.BREAD);
 			Loot.setItemName(item, "Battle Sub");
 			Loot.setItemLore(item, "With extra pastrami", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.SHARPNESS), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.KNOCKBACK), 1);
-			item.enchant(Enchant.getEnchant(reg, Enchant.FIREASPECT), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.SHARPNESS, 1),
+					EnchantLevel.of(Enchant.KNOCKBACK, 1),
+					EnchantLevel.of(Enchant.FIREASPECT, 1)
+					));
 			return item;
 		case WINDFORCE:
 			item = new ItemStack(Items.BOW);
 			Loot.setItemName(item, "Windforce");
 			Loot.setItemLore(item, "Found on many battlefields", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.POWER), 5);
-			item.enchant(Enchant.getEnchant(reg, Enchant.PUNCH), 2);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 3);
-			item.enchant(Enchant.getEnchant(reg, Enchant.INFINITY), 1);
-			if(Config.ofBoolean(Config.MENDING_LOOT)) item.enchant(Enchant.getEnchant(reg, Enchant.MENDING), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.POWER, 5),
+					EnchantLevel.of(Enchant.PUNCH, 2),
+					EnchantLevel.of(Enchant.UNBREAKING, 3),
+					EnchantLevel.of(Enchant.INFINITY),
+					EnchantLevel.of(Enchant.MENDING)
+					));
 			return item;
+			
 		case VECHS:
 			item = new ItemStack(Items.STICK);
 			Loot.setItemName(item, "Legendary Stick");
 			Loot.setItemLore(item, "\"Really?!\"",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.UNBREAKING), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.UNBREAKING, 1)
+					));
+			
 			return item;
 		case GENERIKB:
 			item = new ItemStack(Items.BAKED_POTATO);
 			Loot.setItemName(item, "Hot Potato");
 			Loot.setItemLore(item, "All a hermit needs",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.FIREASPECT), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.FIREASPECT, 1)
+					));
+			
 			return item;
 		case FOURLES:
 			item = new ItemStack(Items.COCOA_BEANS);
 			Loot.setItemName(item, "Darkroast Beans");
 			Loot.setItemLore(item, "\"Mmmm... Dark Roast\"",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.FIREASPECT, 1)
+					));
+			
 			return item;
 		case BURNING:
 			item = new ItemStack(Items.BOW);
 			Loot.setItemName(item, "Burning Bow");
 			Loot.setRarity(item, Rarity.EPIC);
-			item.enchant(Enchant.getEnchant(reg, Enchant.FLAME), 1);
+			
+			Enchant.apply(reg, item, 
+					List.of(
+					EnchantLevel.of(Enchant.FLAME, 1)
+					));
+			
 			return item;
 		default:
 			return new ItemStack(Items.STICK);
