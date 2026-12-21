@@ -105,11 +105,7 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Digging Feesh");
 			Loot.setItemLore(item, "Feesh are not efeeshent for digging", TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			
-			Enchant.apply(reg, item, 
-					List.of(
-					EnchantLevel.of(Enchant.EFFICIENCY, 10)
-					));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.EFFICIENCY, 10));
 
 			return item;
 			
@@ -147,11 +143,7 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Legendary Stick");
 			Loot.setItemLore(item, "\"Really?!\"",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			
-			Enchant.apply(reg, item, 
-					List.of(
-					EnchantLevel.of(Enchant.UNBREAKING, 1)
-					));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.UNBREAKING, 1));
 			
 			return item;
 		case GENERIKB:
@@ -159,11 +151,7 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Hot Potato");
 			Loot.setItemLore(item, "All a hermit needs",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			
-			Enchant.apply(reg, item, 
-					List.of(
-					EnchantLevel.of(Enchant.FIREASPECT, 1)
-					));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREASPECT));
 			
 			return item;
 		case FOURLES:
@@ -171,22 +159,14 @@ public enum ItemNovelty {
 			Loot.setItemName(item, "Darkroast Beans");
 			Loot.setItemLore(item, "\"Mmmm... Dark Roast\"",  TextFormat.DARKGREEN);
 			Loot.setRarity(item, Rarity.EPIC);
-			
-			Enchant.apply(reg, item, 
-					List.of(
-					EnchantLevel.of(Enchant.FIREASPECT, 1)
-					));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FIREASPECT));
 			
 			return item;
 		case BURNING:
 			item = new ItemStack(Items.BOW);
 			Loot.setItemName(item, "Burning Bow");
 			Loot.setRarity(item, Rarity.EPIC);
-			
-			Enchant.apply(reg, item, 
-					List.of(
-					EnchantLevel.of(Enchant.FLAME, 1)
-					));
+			Enchant.apply(reg, item, EnchantLevel.of(Enchant.FLAME));
 			
 			return item;
 		default:
